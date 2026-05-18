@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | ChefMaster</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">Chef<span>Master</span></a>
+            <ul class="nav__list">
+                <li><a href="index.html" class="nav__link">Inicio</a></li>
+                <li><a href="recetas.html" class="nav__link">Recetas</a></li>
+                <li><a href="contacto.html" class="nav__link nav__link--active">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container contact-page">
+        <section class="contact">
+            <div class="contact__header">
+                <h2>¿Tienes una receta para compartir?</h2>
+                <p>Escríbenos y cuéntanos tus secretos culinarios o sugerencias.</p>
+            </div>
+
+            <form id="contact-form" class="form">
+                <div class="form__group">
+                    <label for="name" class="form__label">Nombre Completo</label>
+                    <input type="text" id="name" class="form__input" required placeholder="Tu nombre">
+                </div>
+
+                <div class="form__group">
+                    <label for="email" class="form__label">Correo Electrónico</label>
+                    <input type="email" id="email" class="form__input" required placeholder="ejemplo@correo.com">
+                </div>
+
+                <div class="form__group">
+                    <label for="message" class="form__label">Mensaje</label>
+                    <textarea id="message" class="form__input form__input--textarea" required placeholder="¿En qué podemos ayudarte?"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--block">Enviar Mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 ChefMaster</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

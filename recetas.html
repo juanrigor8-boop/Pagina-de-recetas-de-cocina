@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Recetas | ChefMaster</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">Chef<span>Master</span></a>
+            <ul class="nav__list">
+                <li><a href="index.html" class="nav__link">Inicio</a></li>
+                <li><a href="recetas.html" class="nav__link nav__link--active">Recetas</a></li>
+                <li><a href="contacto.html" class="nav__link">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="search-section">
+            <h1 class="search-section__title">Explora nuestras recetas</h1>
+            
+            <div class="search-bar">
+                <input type="text" id="search-recipe" class="search-bar__input" placeholder="Buscar por nombre (ej: Chocotorta)...">
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn btn btn--outline" data-category="all">Todas</button>
+                <button class="filter-btn btn btn--outline" data-category="dulce">Dulces</button>
+                <button class="filter-btn btn btn--outline" data-category="salado">Saladas</button>
+            </div>
+        </section>
+
+        <section class="recipe-grid" id="recipe-grid">
+            </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 ChefMaster</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

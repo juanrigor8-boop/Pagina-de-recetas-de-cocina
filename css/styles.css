@@ -1,0 +1,232 @@
+:root {
+    --primary-color: #e67e22; /* Naranja cálido */
+    --secondary-color: #2c3e50;
+    --bg-light: #fdfaf6;
+    --text-dark: #333;
+    --transition: all 0.3s ease;
+}
+
+/* Base */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    margin: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* BEM: Bloque Recipe-Card */
+.recipe-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: var(--transition);
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+}
+
+.recipe-card__img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.recipe-card__content {
+    padding: 20px;
+}
+
+.recipe-card__title {
+    margin: 0 0 10px;
+    color: var(--secondary-color);
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn--primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn--primary:hover {
+    background-color: #cf711f;
+}
+
+/* Grid System */
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.recipe-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.recipe-header__img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.recipe-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Ingredientes más estrecho que pasos */
+    gap: 40px;
+}
+
+@media (max-width: 768px) {
+    .recipe-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ingredients__list li, .steps__list li {
+    margin-bottom: 12px;
+    padding-left: 5px;
+}
+
+/* Filtros y Buscador */
+.search-section { text-align: center; padding: 40px 0; }
+.search-bar { margin-bottom: 20px; }
+.search-bar__input {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px 20px;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    font-size: 1rem;
+}
+
+.filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; }
+.btn--outline {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+.btn--outline:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Formulario de Contacto */
+.form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+.form__group { margin-bottom: 20px; }
+.form__label { display: block; margin-bottom: 8px; font-weight: bold; }
+.form__input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box; /* Crucial para el padding */
+}
+.form__input--textarea { min-height: 120px; resize: vertical; }
+.btn--block { width: 100%; margin-top: 10px; }
+
+/* --- Navegación Mejorada --- */
+.header {
+    background-color: #fff;
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav__logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.nav__logo span {
+    color: var(--secondary-color);
+}
+
+.nav__list {
+    display: flex; /* Cambia de vertical a horizontal */
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav__link {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav__link:hover {
+    color: var(--primary-color);
+}
+
+/* Indicador de página activa */
+.nav__link--active::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+    bottom: -5px;
+    left: 0;
+}
+
+/* --- Botones de Filtrado Estilizados --- */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 2rem 0;
+}
+
+.filter-btn {
+    padding: 10px 25px;
+    border-radius: 30px; /* Bordes más redondeados */
+    border: 2px solid var(--primary-color);
+    background: white;
+    color: var(--primary-color);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.filter-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: scale(1.05); /* Efecto de crecimiento suave */
+}
